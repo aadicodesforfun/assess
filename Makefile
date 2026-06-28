@@ -1,12 +1,9 @@
-# Makefile for assess - works on Linux and macOS
-
 CC       ?= cc
 CFLAGS   ?= -Wall -Wextra -Wpedantic -O2 -std=gnu11
 CPPFLAGS += -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE
 LDFLAGS  ?=
 LDLIBS   ?= -lcurl
 
-# Vendor cJSON to avoid -dev package dependency on minimal systems
 OBJ = assess.o cJSON.o
 
 PREFIX ?= /usr/local
@@ -19,7 +16,6 @@ assess: $(OBJ)
 %.o: %.c
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
 
-# assess.o also depends on cJSON.h
 assess.o: assess.c cJSON.h
 
 install: assess

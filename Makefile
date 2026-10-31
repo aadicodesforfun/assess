@@ -4,7 +4,7 @@ CPPFLAGS += -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE
 LDFLAGS  ?=
 LDLIBS   ?= -lcurl
 
-OBJ = assess.o cJSON.o
+OBJ = main.o safety.o exec.o config.o ai.o cJSON.o
 
 PREFIX ?= /usr/local
 
@@ -16,7 +16,11 @@ assess: $(OBJ)
 %.o: %.c
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
 
-assess.o: assess.c cJSON.h
+main.o:   main.c   common.h ai.h safety.h exec.h config.h
+safety.o: safety.c common.h safety.h
+exec.o:   exec.c   common.h exec.h
+config.o: config.c common.h config.h
+ai.o:     ai.c     common.h ai.h safety.h exec.h config.h cJSON.h
 
 install: assess
 	install -d $(DESTDIR)$(PREFIX)/bin
